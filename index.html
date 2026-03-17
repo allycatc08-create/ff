@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF – Pokémon Battle Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== MAIN MENU ===== -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-box">
+      <h1>⚡ FF</h1>
+      <p class="subtitle">A Pokémon Battle Game</p>
+      <button class="btn primary" onclick="Game.startClassic()">Classic Mode</button>
+      <button class="btn ranked" onclick="Game.startRanked()">⭐ Ranked Mode</button>
+      <div id="rank-display" class="rank-badge hidden"></div>
+    </div>
+  </div>
+
+  <!-- ===== STARTER SELECT ===== -->
+  <div id="screen-starter" class="screen">
+    <div class="panel">
+      <h2>Choose Your Starter</h2>
+      <div id="starter-cards" class="card-row"></div>
+      <button class="btn secondary" onclick="Game.backToMenu()">Back</button>
+    </div>
+  </div>
+
+  <!-- ===== BATTLE SCREEN ===== -->
+  <div id="screen-battle" class="screen">
+    <div id="battle-arena">
+      <div class="combatant enemy">
+        <div class="name-bar">
+          <span id="enemy-name">???</span>
+          <span class="level" id="enemy-level">Lv. 1</span>
+        </div>
+        <div class="hp-bar-wrap">
+          <div class="hp-bar" id="enemy-hp-bar"></div>
+        </div>
+        <div class="hp-text" id="enemy-hp-text">-- / --</div>
+        <div class="sprite" id="enemy-sprite"></div>
+      </div>
+
+      <div class="combatant player">
+        <div class="sprite" id="player-sprite"></div>
+        <div class="name-bar">
+          <span id="player-name">---</span>
+          <span class="level" id="player-level">Lv. 1</span>
+        </div>
+        <div class="hp-bar-wrap">
+          <div class="hp-bar" id="player-hp-bar"></div>
+        </div>
+        <div class="hp-text" id="player-hp-text">-- / --</div>
+      </div>
+    </div>
+
+    <div id="battle-log" class="log-box">
+      <p id="log-text">A wild battle begins!</p>
+    </div>
+
+    <div id="action-panel">
+      <div id="move-buttons" class="move-grid"></div>
+      <div id="waiting-msg" class="waiting hidden">...</div>
+    </div>
+
+    <div id="ranked-status" class="ranked-bar hidden">
+      <span>⭐ Ranked Match</span>
+      <span id="ranked-score-display"></span>
+    </div>
+  </div>
+
+  <!-- ===== RESULT SCREEN ===== -->
+  <div id="screen-result" class="screen">
+    <div class="panel">
+      <h2 id="result-title">Battle Over</h2>
+      <p id="result-msg"></p>
+      <div id="ranked-result" class="ranked-result-box hidden"></div>
+      <button class="btn primary" onclick="Game.nextBattle()">Next Battle</button>
+      <button class="btn secondary" onclick="Game.backToMenu()">Main Menu</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
